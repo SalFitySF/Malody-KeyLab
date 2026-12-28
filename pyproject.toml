@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malody-keylab"
+version = "0.1.0"
+description = "Local chart timing and arrangement research"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+research = ["numpy", "torch"]
+
+[tool.setuptools.packages.find]
+include = ["keylab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

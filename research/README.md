@@ -10,8 +10,12 @@ This directory contains curated source snapshots. They are not a released end-to
 | `238b-Beat-Phrase-Empty-Bar-Difficulty-Static-Amendment-20261229` | Rational beat-clock, unchanged event times, variable count, REST / STOP, partial supervision | NumPy, PyTorch |
 | `248-Beat-Phrase-Factorized-Activity-Continuation-Static-20261230` | Factorized activity/continuation hypotheses with matched numerical capacity and censored positives | NumPy, PyTorch |
 | `255-C-Attack-Chain-Supported-Interior-Static-20261230` | Explainable supported attack-chain interior, endpoint stopping and conservative abstention | NumPy, SciPy |
+| `256-Paired-Digital-Attack-Relation-20261230` | Matched stochastic-impact counterexamples: distinct causal constructions can yield identical observations | NumPy, SciPy |
+| `257mb-4K-Fast-Run-Relation-Token-Synthetic-20261230` | Artificial fixed-width mask sequence relationships, mandatory occupancy and pressure | Standard library |
+| `259b-Phrase-Path-Competition-Oracle-Static-20261230` | Tiny exhaustive reference oracle for whole-path competition, fixed clocks and beats | Standard library |
+| `262c-Phrase-Path-Certified-Global-Oracle-Static-20261230` | Static sparse integer-programming oracle with explicit primal/dual certificate boundaries | NumPy, SciPy |
 
-Run each `test.py` from the repository root with `python -B research/<directory>/test.py`. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection model.
+Run each `test.py` from the repository root with `python -B research/<directory>/test.py` (for the 4K relation module, run `relation_core.py` directly). The paired-impact module exposes its self-contained numerical routines; its historical private execution wrapper is deliberately omitted. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection or key-arrangement model.
 
 ## Archived early research source
 

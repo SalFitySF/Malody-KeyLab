@@ -44,6 +44,10 @@ python -B research/234-Digital-Causal-Response-Abstention-20261229/test.py
 python -B research/238b-Beat-Phrase-Empty-Bar-Difficulty-Static-Amendment-20261229/test.py
 python -B research/248-Beat-Phrase-Factorized-Activity-Continuation-Static-20261230/test.py
 python -B research/255-C-Attack-Chain-Supported-Interior-Static-20261230/test.py
+python -B research/256-Paired-Digital-Attack-Relation-20261230/test.py
+python -B research/257mb-4K-Fast-Run-Relation-Token-Synthetic-20261230/relation_core.py
+python -B research/259b-Phrase-Path-Competition-Oracle-Static-20261230/test.py
+python -B research/262c-Phrase-Path-Certified-Global-Oracle-Static-20261230/test.py
 ```
 
 The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.

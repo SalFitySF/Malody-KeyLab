@@ -56,6 +56,9 @@ python -B research/280m-AM4K-Local-Stochastic-Relation-Static-20261230/local_con
 python -B research/281m-6K-OriginalSlot-FinePhase-Localization-Static-20261230/test_slot.py
 python -B research/283m-6K-SharedSlot-Protection-Oracle-Static-20261230/test_oracle.py
 python -B research/285m-6K-Masked-Repeated-Phrase-Attack-Static-20261230/test_repeat.py
+python -B research/287m-C-Physical-Clock-Synthetic-Forensics-20261230/fixture_contracts.py
+python -B research/289m-C-Conditional-Forecast-Confirmation-20261230/fixture_contracts.py
+python -B research/289m-C-Conditional-Forecast-Confirmation-20261230/mechanism_contracts.py
 ```
 
 The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.

@@ -51,6 +51,11 @@ python -B research/262c-Phrase-Path-Certified-Global-Oracle-Static-20261230/test
 python -B research/267r-6K-Local-Count-Conditional-Set-Known-FIT-20261230/test_math.py
 python -B research/268md-AM4K-Broad-Tap-Relation-OOF-Execution-20261230/relation_contracts.py
 python -B research/270c-4K-Beat-Window-Pure-Path-Library-Static-20261230/test.py
+python -B research/279m-6K-HighResolution-Capacity-Known-FIT-Audit-20261230/test_capacity.py
+python -B research/280m-AM4K-Local-Stochastic-Relation-Static-20261230/local_contracts.py
+python -B research/281m-6K-OriginalSlot-FinePhase-Localization-Static-20261230/test_slot.py
+python -B research/283m-6K-SharedSlot-Protection-Oracle-Static-20261230/test_oracle.py
+python -B research/285m-6K-Masked-Repeated-Phrase-Attack-Static-20261230/test_repeat.py
 ```
 
 The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.

@@ -17,8 +17,13 @@ This directory contains curated source snapshots. They are not a released end-to
 | `267r-6K-Local-Count-Conditional-Set-Known-FIT-20261230` | Elementary symmetric-polynomial dynamic programming, Poisson-binomial count baseline and conditional subset loss with unknown observations | NumPy |
 | `268md-AM4K-Broad-Tap-Relation-OOF-Execution-20261230` | Pure legal-geometry ordered four-family action/segment relationships and mother-balanced support contracts | Standard library |
 | `270c-4K-Beat-Window-Pure-Path-Library-Static-20261230` | Static feature-only native phase windows, deterministic path hypotheses, protected anchors and explicit rests | NumPy, SciPy |
+| `279m-6K-HighResolution-Capacity-Known-FIT-Audit-20261230` | Integer-clock capacity, one-to-one matching, retention and ambiguity contracts | NumPy |
+| `280m-AM4K-Local-Stochastic-Relation-Static-20261230` | Local geometry and pressure guards, continuation horizon, fixed stochastic abstention and shuffled controls | Standard library |
+| `281m-6K-OriginalSlot-FinePhase-Localization-Static-20261230` | Permanent original slots, bounded alternatives, evidence ownership, and displacement-matched shuffle | NumPy |
+| `283m-6K-SharedSlot-Protection-Oracle-Static-20261230` | Exact shared-path integer-clock oracle across alternative chart editions, protected row/pair constraints | NumPy |
+| `285m-6K-Masked-Repeated-Phrase-Attack-Static-20261230` | Masked context comparison and phase-shuffled support for existing candidate hypotheses, fixed addition budget | NumPy |
 
-Run each `test.py` from the repository root with `python -B research/<directory>/test.py` (for the initial 4K relation module, run `relation_core.py` directly; for the count/set and broader relation modules use the named README commands). The paired-impact module exposes its self-contained numerical routines; its historical private execution wrapper is deliberately omitted. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection or key-arrangement model.
+Run each `test.py` from the repository root with `python -B research/<directory>/test.py` (for the initial 4K relation module, run `relation_core.py` directly; for the count/set and broader relation modules use the named README commands; the later numerical and local policy tests likewise use their named commands in the project README). The paired-impact module exposes its self-contained numerical routines; its historical private execution wrapper is deliberately omitted. Only the standalone mathematical routines and artificial contracts of the later capacity, slot, shared-path, local-policy and repeated-context studies are included. Their private execution wrappers, actual observations, and learned outputs are excluded. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection or key-arrangement model.
 
 ## Archived early research source
 

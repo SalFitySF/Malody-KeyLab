@@ -1,11 +1,22 @@
-# 匿名研究进度（不含私有数据、谱名、模型权重）
+# Research status
 
-|方向|已确认结论|状态|
-|---|---|---|
-|踩音 F|冻结基础选音，仅对已有候选重评分；开发宏F1小幅改善，噪声误点减少，孤立短脉冲仍提前。|仅候选，需独立20+新曲组协议和真人试听。|
-|短脉冲 P3 / G|用抽象合成脉冲定位提前已存在于旧选音骨干；真实拟合侧时间误差不是统一提前，局部重定位研究未达预设有效性。|不全局平移，不默认改。|
-|6K 长条|联合释放可避免堵下一候选；旧训练侧相对尾时对照曾通过内部门槛，但扩容诊断真尾误差145.74→194.06ms，合法全LN占用严重不足。|保留研究、记录反证，不上线。|
-|4K 排键|上下文改善教师预测；固定宽度/真LN的自由排键仍有失真。分层采样组合误差+7.03%，纯时间前瞻−1.44%未达门槛。|两项归档，无默认替换。|
-|数据与难度|按整曲分割、明确训练/已暴露开发/独立组；来源弱标签、平均密度和结构合法都不能代表真实段位。|继续严守角色，真正独立组未经批准不开封。|
+The following are research directions, not released model capabilities or performance guarantees. The public repository intentionally excludes experimental datasets, private receipts, weights and personal playtest records.
 
-上游选音、押数和乐句层次，与下游合法指法、尾时及压力需要分项研究。保留真实音乐有据的短单手高压、耐力、爆发和长条组合，既不按错误安全上限削弱，也不为高难盲堆。上述是历史研究性聚合与局限，不是新的独立成绩。
+| Direction | Evidence and current limitation |
+|---|---|
+| Timing / candidate generation | Separate candidate timing from event selection. A universal clock shift is not justified by local timing diagnostics. |
+| Musical selection | Beat-normalized, variable-count phrase and explicit REST / STOP contracts are implemented as static numerical prototypes. Partial positive supervision must not manufacture absent events or empty-phrase negatives. |
+| Positive attack evidence | Numerical attack-chain and response-confusion tests examine how to preserve supported interior events without extending a chain through an unsupported ending. Acoustic ambiguity requires abstention. |
+| Musical representation | Frozen pretrained audio representations are a research option for contextual features, not proven identify-or-select models. Any external model requires separate authorization, model-license compliance and reproducible isolation. No external weights or loader are distributed. |
+| 6K long notes and arrangement | Investigate legal release timing, lane occupancy, width and simultaneous or near-tail transitions; teacher-conditioned accuracy alone does not establish stable free-running generation. |
+| 4K arrangement | Investigate motif structure, trills/stairs, short bursts, sustained pressure and recovery. A structurally valid chart is not automatically a good or calibrated chart. |
+| Difficulty | Evaluate localized and sustained load in addition to average density. Native difficulty labels with undefined or incompatible scales cannot be treated as equivalent ranks. |
+
+## Evidence tiers
+
+1. **Static / synthetic:** mathematical, time-clock or numerical sanity checks without real music.
+2. **Known retrospective:** historical grouped diagnostics, useful for explaining mechanisms but not a new generalization test.
+3. **Independent validation:** separately protected, predeclared evaluation material with fixed success and stop criteria.
+4. **Human playability:** musical selection, handfeel, calibrated difficulty and subjective quality are assessed separately.
+
+No result in a lower tier is presented as proof of a higher tier. All future updates should make their evidence tier and failure boundaries explicit.

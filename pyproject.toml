@@ -11,7 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest"]
-research = ["numpy", "torch"]
+research = ["numpy", "scipy", "torch"]
 
 [tool.setuptools.packages.find]
 include = ["keylab*"]

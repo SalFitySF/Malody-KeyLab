@@ -1,12 +1,23 @@
-# Research source snapshots
+# Research source index
 
-按实验编号保留相关源码及合成测试，便于 PR 比较。核心模型是多个小型独立研究候选，不是对语言模型本身的训练或一个已发布的端到端制谱系统。
+This directory contains curated source snapshots. They are not a released end-to-end training pipeline. Historical stage directories are preserved to make design changes comparable. The repository deliberately omits their private data, outputs, mappings, weights and acceptance artifacts.
 
-- 24–25：6K 语料读取、因果序列与长条。
-- 27–30：踩音D/E/F候选的特征、训练与推理；40、44：时间对齐反例和失败的局部校时。
-- 28、31–33、35、37、41、42、45：LN反馈、资源与覆盖诊断、冻结角色、网格相对尾及扩容反证。
-- 34、39、43：4K历史上下文、分层抽样失败、纯候选时间前瞻失败。
+## Self-contained synthetic contracts
 
-原脚本通过项目相对布局读取本地冻结清单、时钟、授权音频特征、历史候选和缓存，若缺输入会停止。源代码已消除原文件/分割/权重 SHA 字面值并改成 [本地私有收据映射](../docs/private-receipts.md)，但不补造输入，也不替换任何既有阈值。若需实际重跑，请在不受 Git 跟踪的独立本地工作区按原阶段布局放置**经过审核的训练侧**文件和必要依赖，并核验源码改动后的收据。没有在新的私有仓库副本中重跑历史训练。不要将研究目录误认为完整可复现的历史计算环境。部分跨阶段数据准备器未纳入仓库；这不影响通用合成测试。禁止从缺失文件推测内容、下载保护音乐或打开封存谱。
+| Directory | Focus | Runtime dependencies |
+|---|---|---|
+| `234-Digital-Causal-Response-Abstention-20261229` | Synthetic impulse/echo/re-articulation response ambiguity; no actual music | NumPy, SciPy |
+| `238b-Beat-Phrase-Empty-Bar-Difficulty-Static-Amendment-20261229` | Rational beat-clock, unchanged event times, variable count, REST / STOP, partial supervision | NumPy, PyTorch |
+| `248-Beat-Phrase-Factorized-Activity-Continuation-Static-20261230` | Factorized activity/continuation hypotheses with matched numerical capacity and censored positives | NumPy, PyTorch |
+| `255-C-Attack-Chain-Supported-Interior-Static-20261230` | Explainable supported attack-chain interior, endpoint stopping and conservative abstention | NumPy, SciPy |
 
-脚本过去使用的采样协议、具体语料/模型规模和阈值是历史实验配置，不是强制铺面规则。对方法改动先在合成测试和新分组资料上验证，不把曾用作诊断的曲组当成盲测。
+Run each `test.py` from the repository root with `python -B research/<directory>/test.py`. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection model.
+
+## Archived early research source
+
+- 24–25: 6K sequencing, pattern and long-note baseline experiments.
+- 27–30, 40, 44: acoustic candidate preparation, timing correction and alignment studies.
+- 28, 31–33, 35, 37, 41–42, 45: release timing, occupancy feedback, group-aware sampling and decoder calibration.
+- 34, 39, 43: 4K pattern and local-pressure experiments.
+
+Historical scripts may expect a separate local directory layout and unavailable private inputs. Receipt values are not distributed; see [private receipt boundaries](../docs/private-receipts.md). Missing inputs must fail closed, not be replaced by fabricated data. These scripts are retained for understanding the algorithmic mechanisms, not promised as self-contained replays.

@@ -1,24 +1,72 @@
 # Malody KeyLab
 
-4K / 6K 本地铺面研究工具。目标是可控选音、键形、长条、段落压力与人制谱手感；**当前没有可自动部署的最终模型**。仓库不是歌曲或铺面下载器，也不提供权重、训练集、私有身份清单或任何音频。
+**Research toolkit for music-aware 4-key and 6-key rhythm-game chart generation.**
 
-## 能直接运行的部分
+Malody KeyLab is a research project exploring how a chart generator can select meaningful musical events, arrange playable key patterns and long notes, and control difficulty. It separates timing, musical interpretation, and motor-pattern decisions instead of treating a chart as a uniform-density sequence.
 
-Python 3.10+（标准库即可）：
+本项目面向 Malody 的 4K / 6K 自动制谱研究：让选音符合音乐语句，让排键具有风格与手感，并在不同难度下保留合理的爆发、耐力、休息和长条表达。
 
-```powershell
+> **Research status:** The repository contains reusable engineering utilities and selected experimental source code. It does not ship an end-to-end production chart generator, trained model weights, source music, chart datasets, or private evaluation material. No model or difficulty target is claimed to be certified.
+
+## Architecture
+
+| Component | Research question |
+|---|---|
+| Timing / acoustic candidates | Locate plausible events on an explicit, stable audio clock. |
+| Musical selection | Decide which candidates deserve representation; model phrases, continuation and rests without moving original candidate times. |
+| 4K / 6K arrangement | Represent key patterns, chord width, hand pressure, and long-note head/release interactions. |
+| Difficulty calibration | Compare local and global pressure, duration of demanding passages, recovery, and style rather than average density alone. |
+| Validation | Separate train, development and evaluation by song/source family; compare unchanged baselines, ablations and human playability. |
+
+The modules are deliberately separated. An accurate timing detector does not necessarily choose musically useful notes; a valid lane layout does not establish a particular Dan rank. A long note is an optional musical choice, not a required chart feature.
+
+## Quick start
+
+Python 3.10 or newer. The core timing and pressure diagnostics use only the standard library.
+
+```sh
 python -B -m unittest discover -s tests -v
 python -B -m keylab.timing_pressure --demo
 ```
 
-`keylab/` 是可复用的计时、4K合法轨道/长条检查、局部手压和镜像对照研究代码。纯合成测试区分结构非法、未支持的时钟格式及难度提示。无需任何私有文件、GPU或联网；不会输出音乐或新谱面。CLI 的 `--stdin` 仅分析由用户明确传入的普通 4K MC JSON 并返回聚合诊断。不要把该适配器用于未经核实的复杂变速/停顿或6K。
+The timing CLI also accepts a supported ordinary 4K MC JSON document via `--stdin` and reports aggregate timing/lane-pressure diagnostics. It is not a music generator or difficulty certification tool. See `python -m keylab.timing_pressure --help` for input constraints; do not use unsupported timing or modes.
 
-## 训练研究代码
+Optional numerical research dependencies:
 
-`research/` 保存按研究阶段组织的自有 CPU/GPU 实验源码快照，含部分阶段临时脚本；不是已经整理成统一可运行训练框架。历史脚本的工作目录、输入依赖、需要的私有拟合/独立验证角色、权重与收据原本存放在用户本地。这里不复制这些内容。见 [research/README.md](research/README.md) 与 [docs/private-receipts.md](docs/private-receipts.md)。
+```sh
+python -m pip install -e ".[research]"
+```
 
-[匿名研究进度](docs/model-status.md) 记录实际通过/失败及当前边界；不含任何原谱名、事件序列、歌组身份或原始日志。工程合法、给定时间网格排键、音频选音、难度校准和真人试玩是不同验收。
+Run the independently executable **synthetic-only** experiment contracts from the repository root (no music, datasets, weights, credentials or network service required at runtime):
 
-## 协作
+```sh
+python -B research/234-Digital-Causal-Response-Abstention-20261229/test.py
+python -B research/238b-Beat-Phrase-Empty-Bar-Difficulty-Static-Amendment-20261229/test.py
+python -B research/248-Beat-Phrase-Factorized-Activity-Continuation-Static-20261230/test.py
+python -B research/255-C-Attack-Chain-Supported-Interior-Static-20261230/test.py
+```
 
-从 main 新开分支，提交可审查的小改动和合成回归测试，通过 Pull Request 讨论。见 [CONTRIBUTING.md](CONTRIBUTING.md)。禁止在 PR 中提交歌曲、谱面、权重、私有日志、收据、账号或 API 密钥；默认继续私有研究，未经所有者另行明确同意不公开、不加外部协作者。
+The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.
+
+## Repository layout
+
+- `keylab/` – standard-library timing and pressure utilities.
+- `tests/` – core regression tests.
+- `research/` – selected historical and newly curated static/synthetic research snapshots. See the [research index](research/README.md).
+- `docs/` – [research status and limitations](docs/model-status.md) and [local receipt boundaries](docs/private-receipts.md).
+
+## Research evaluation
+
+Experiments distinguish audio-event support from editorial note selection; absent annotations are not automatically negative labels. Same-song variants and shared source packs must not cross protected evaluation boundaries. Difficulty should be evaluated with local peaks, hand load, repeated patterns, long-note releases, and actual playability; a single notes-per-second statistic is insufficient.
+
+Synthetic checks and retrospective grouped results are useful diagnostics, but do not establish generalization to unfamiliar music. A failed or inconclusive experimental gate does not replace the baseline. Real-world playability and musicality still require independent evaluation.
+
+## Data, copyright and license
+
+The project is intended for non-commercial research. No song files, authored beatmaps, personal annotations, raw examples, third-party weights, or private data are distributed here. If you run an adapted experiment, provide only material you have the rights or authorization to use, and comply with the relevant game, chart, audio and model terms. This repository grants no rights to third-party material.
+
+**No software reuse license has been specified by the project owner.** Public visibility is not an open-source license. Rights are reserved unless the owner expressly grants permission; third-party software and dependencies retain their own licenses. No pretrained checkpoint is included.
+
+## Contributing
+
+Use focused patches with clear scope, a synthetic regression test where appropriate, and an honest statement of limitations. Never submit source music, private data, chart examples, training weights, or credentials. See [contribution guidelines](CONTRIBUTING.md).

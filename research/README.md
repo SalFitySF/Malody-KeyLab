@@ -14,8 +14,11 @@ This directory contains curated source snapshots. They are not a released end-to
 | `257mb-4K-Fast-Run-Relation-Token-Synthetic-20261230` | Artificial fixed-width mask sequence relationships, mandatory occupancy and pressure | Standard library |
 | `259b-Phrase-Path-Competition-Oracle-Static-20261230` | Tiny exhaustive reference oracle for whole-path competition, fixed clocks and beats | Standard library |
 | `262c-Phrase-Path-Certified-Global-Oracle-Static-20261230` | Static sparse integer-programming oracle with explicit primal/dual certificate boundaries | NumPy, SciPy |
+| `267r-6K-Local-Count-Conditional-Set-Known-FIT-20261230` | Elementary symmetric-polynomial dynamic programming, Poisson-binomial count baseline and conditional subset loss with unknown observations | NumPy |
+| `268md-AM4K-Broad-Tap-Relation-OOF-Execution-20261230` | Pure legal-geometry ordered four-family action/segment relationships and mother-balanced support contracts | Standard library |
+| `270c-4K-Beat-Window-Pure-Path-Library-Static-20261230` | Static feature-only native phase windows, deterministic path hypotheses, protected anchors and explicit rests | NumPy, SciPy |
 
-Run each `test.py` from the repository root with `python -B research/<directory>/test.py` (for the 4K relation module, run `relation_core.py` directly). The paired-impact module exposes its self-contained numerical routines; its historical private execution wrapper is deliberately omitted. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection or key-arrangement model.
+Run each `test.py` from the repository root with `python -B research/<directory>/test.py` (for the initial 4K relation module, run `relation_core.py` directly; for the count/set and broader relation modules use the named README commands). The paired-impact module exposes its self-contained numerical routines; its historical private execution wrapper is deliberately omitted. Tests create only artificial numerical inputs in memory; a successful contract is not a validated music-selection or key-arrangement model.
 
 ## Archived early research source
 

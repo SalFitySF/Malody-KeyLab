@@ -48,6 +48,9 @@ python -B research/256-Paired-Digital-Attack-Relation-20261230/test.py
 python -B research/257mb-4K-Fast-Run-Relation-Token-Synthetic-20261230/relation_core.py
 python -B research/259b-Phrase-Path-Competition-Oracle-Static-20261230/test.py
 python -B research/262c-Phrase-Path-Certified-Global-Oracle-Static-20261230/test.py
+python -B research/267r-6K-Local-Count-Conditional-Set-Known-FIT-20261230/test_math.py
+python -B research/268md-AM4K-Broad-Tap-Relation-OOF-Execution-20261230/relation_contracts.py
+python -B research/270c-4K-Beat-Window-Pure-Path-Library-Static-20261230/test.py
 ```
 
 The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.

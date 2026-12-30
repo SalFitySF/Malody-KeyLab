@@ -20,6 +20,15 @@ The following are research directions, not released model capabilities or perfor
 | 4K arrangement | Investigate motif structure, trills/stairs, short bursts, sustained pressure and recovery. A structurally valid chart is not automatically a good or calibrated chart. |
 | Difficulty | Evaluate localized and sustained load in addition to average density. Native difficulty labels with undefined or incompatible scales cannot be treated as equivalent ranks. |
 
+## Private local research workflow
+
+A separate local research prototype, not distributed by this repository, requires a compatible local Python environment and separately installed dependencies. Its workflow distinguishes research drafts from validated charts:
+
+- Register the input once and bind subsequent processing to the same source bytes. Source provenance is reported at structural L1 only; it does not authenticate the source or authorize any training. Inputs are not automatically enrolled in training.
+- The current draft workflow targets 4K. The legacy timing gate requires at least 31 valid beat timestamps (`len(beats) > 30`), in addition to other eligibility checks; this is not a minimum duration or quality guarantee.
+- Export an MCZ research draft and preserve its captured snapshot for a separate replay check. The optional R43 path is disabled by default; 6K remains a research direction, not a supported draft endpoint.
+- Current local checks use newly generated non-musical signals. They do not certify real-song musicality, client compatibility, playability, or Dan difficulty. No downloadable local package is offered here.
+
 ## Evidence tiers
 
 1. **Static / synthetic:** mathematical, time-clock or numerical sanity checks without real music.

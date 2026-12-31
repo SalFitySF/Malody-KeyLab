@@ -61,6 +61,14 @@ python -B research/289m-C-Conditional-Forecast-Confirmation-20261230/fixture_con
 python -B research/289m-C-Conditional-Forecast-Confirmation-20261230/mechanism_contracts.py
 ```
 
+A standalone NumPy reference for the ordinary 4K tap-only fixed-state Pareto action rule is also available:
+
+```sh
+python -B research/335m-4K-Pareto-Action-Rule/pareto_r_rule.py
+```
+
+The caller must supply the complete, already-legal action set, the original normalized probabilities, valid decision-time history, and the original uniform draw. At a fixed state, strict Pareto redistribution cannot increase the expected value of the defined risk components. This statement does not extend to autoregressive trajectories, long-note compatibility, difficulty ranks or musical quality. It is a research reference, not an integrated or promoted generator.
+
 The tests exercise numerical contracts, not perceptual chart quality. Historical training scripts require private, independently reviewed inputs and are retained as research references, not advertised as runnable end-to-end workflows.
 
 ## Repository layout

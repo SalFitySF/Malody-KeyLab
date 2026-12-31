@@ -18,6 +18,7 @@ The following are research directions, not released model capabilities or perfor
 | Musical representation | Frozen pretrained audio representations are a research option for contextual features, not proven identify-or-select models. Any external model requires separate authorization, model-license compliance and reproducible isolation. No external weights or loader are distributed. |
 | 6K long notes and arrangement | Investigate legal release timing, lane occupancy, width and simultaneous or near-tail transitions; teacher-conditioned accuracy alone does not establish stable free-running generation. |
 | 4K arrangement | Investigate motif structure, trills/stairs, short bursts, sustained pressure and recovery. A structurally valid chart is not automatically a good or calibrated chart. |
+| 4K fixed-state Pareto action rule | Standalone NumPy reference for tap-only research. With caller-supplied complete legal actions, base probabilities, valid history and a frozen draw, strict component-wise dominance redistributes probability in rapid contexts. Fixed-state expected-risk nonincrease is not a whole-trajectory guarantee. Long-note compatibility, difficulty and musical quality remain unvalidated; no weights, data or default changes are included. |
 | Difficulty | Evaluate localized and sustained load in addition to average density. Native difficulty labels with undefined or incompatible scales cannot be treated as equivalent ranks. |
 
 ## Private local research workflow
